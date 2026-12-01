@@ -16,7 +16,6 @@ with open(input_file) as f:
 inp = [int(x) for x in inp]
 
 counts = Counter(inp)
-
 (a, _), (b, _), (c, _) = counts.most_common(3)
 
 print(a * b * c)
