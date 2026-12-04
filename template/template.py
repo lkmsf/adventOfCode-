@@ -1,9 +1,9 @@
 from collections import Counter, defaultdict
-from itertools import combinations, chain 
+from itertools import combinations, chain, accumulate
 import re
-import statistics
 import math
 import sys
+sys.path.append(".."); import util
 
 inputFile = "test.in" if len(sys.argv) > 1 else "data.in"
 

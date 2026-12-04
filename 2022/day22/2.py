@@ -4,9 +4,11 @@ import numpy as np
 import re
 import statistics
 import math
+from copy import deepcopy
 import sys
+sys.path.append(".."); import util
 
-inputFile = "test.in" if len(sys.argv) > 1 else "data.in"
+inputFile = "diffTest.in" if len(sys.argv) > 1 else "data.in"
 
 with open(inputFile) as f:
     inp = f.read()
@@ -14,13 +16,51 @@ with open(inputFile) as f:
 
 maze = [] 
 for line in inpM.splitlines():
-    print(line)
-    maze.append(line)
-print(maze)
+    maze.append(list(line))
 
 steps = re.findall(r"R|L|(?:\d+)", instructions)
-print(steps)
 
+sideLen = 0
+for v in maze[0]: 
+    if v in [".", "#"]: break
+    sideLen += 1
+
+sides = []
+
+for i in range(4): 
+    currL = []
+    for j in range(3): 
+        iStart = i * sideLen
+        jStart = j * sideLen
+        curr = np.array([x[jStart: jStart + sideLen] for x in maze[iStart: iStart + sideLen]])
+        currL.append(curr)
+    sides.append(currL)
+
+FRONT = sides[1][1]
+TOP = sides[0][1]
+RIGHT = sides[0][2]
+BOT = sides[2][1]
+LEFT = sides[2][0]
+BACK = sides[3][0]
+
+names = ["front", "top", "right", "bot", "left", "back"]
+sides = [FRONT, TOP, RIGHT, BOT, LEFT, BACK]
+sides = [np.array(x) for x in sides]
+x = sides[0]
+assert(x is not None for x in sides)
+
+D = util.DIR
+front = {D.top: ("top", 0), D.bot: ("bot", 0),    D.left: ("left", 3), D.right: ("right", 3)}
+top =   {D.top: ("top", 1), D.bot: ("front", 0),  D.left: ("left", 2), D.right: ("right", 0)}
+
+bot =   {D.top: ("TOP", 1), D.bot: ("front", 0),  D.left: ("left", 2), D.right: ("right", 0)}
+bot =   {D.top: TOP,           D.bot: BOT,   D.left: np.rot90(LEFT, 3), D.right: np.rot90(RIGHT, 3)}
+
+back =  {D.top: TOP,           D.bot: BOT,   D.left: np.rot90(LEFT, 3), D.right: np.rot90(RIGHT, 3)}
+right = {D.top: TOP,           D.bot: BOT,   D.left: np.rot90(LEFT, 3), D.right: np.rot90(RIGHT, 3)}
+left =  {D.top: TOP,           D.bot: BOT,   D.left: np.rot90(LEFT, 3), D.right: np.rot90(RIGHT, 3)}
+
+assert(False)
 def rowBeg(y): 
     for i, x in enumerate(maze[y]):
         if x != " ":

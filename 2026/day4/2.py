@@ -18,7 +18,7 @@ inp = "".join(inp)
 def all_equal(l): 
     print("   ", l)
 
-    # for each index in the string 
+    # for each index in the substrings 
     for i, _ in enumerate(l[0]):
         # using substr notation to ignore chars past string length 
         letter_group = [x for val in l if ((x := val[i: i+1]) != '?' and x)]
@@ -30,7 +30,6 @@ def all_equal(l):
 
 def get_min_instructions(curr):
     print(curr) 
-    # only get factors that divide the string easily 
     for s_len in range(1, len(curr) + 1):
         substrs = [curr[i:i+s_len] for i in range(0, len(curr), s_len)]
 
