@@ -19,7 +19,7 @@ cd day${day}
 # save the unique user input file
 inputFileName=data.in
 > ${inputFileName} # erase file
-curl https://adventofcode.com/${year}/day/${day}/input --cookie session="${AOC_SESSION}" >> ${inputFileName}
+curl https://adventofcode.com/${year}/day/${day}/input --cookie "${AOC_SESSION}" >> ${inputFileName}
 
 touch test.in
 
