@@ -1,5 +1,5 @@
 # adventOfCode-
-Advent of code solutions 
+Advent of code solutions: https://adventofcode.com/
 
 w/ set up script and submit script (current is in 2021 folder). 
 
