@@ -8,4 +8,4 @@ You'll often also see an additional part2 labeled as "better" or "golf" or "fanc
 ### AI 
 I only use AI for documentation help and _sometimes_ debugging help. I only use it for debugging help if I've already spent a significant amount of time debugging myself or it's a syntax error and I just can't see where my extra parenthesis is. If I'm code golf-ing I will sometimes use AI to compare a buggy code-golf version to my original version and see where my logic differs. 
 
-Ultimately, I already spend too much time writing code with AI. This is my change to try and remember how to code without it :)
+Ultimately, I already spend too much time writing code with AI. This is my chance to try and remember how to code without it :)
